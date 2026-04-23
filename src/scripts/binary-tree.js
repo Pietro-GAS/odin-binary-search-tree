@@ -9,24 +9,39 @@ export class Node {
 export class Tree {
     constructor(array) {
         this.root = this.buildTree(array);
+        this.nodes = [];
     }
 
     buildTree(array) {
-        //placeholder
-        let sortedArray = array.sort();
-        return array[0];
+        let sortedArray = array.sort((a, b) => a - b);
+        let cleanArray = removeDuplicates(sortedArray);
+        return buildTreeRecursive(cleanArray, 0, cleanArray.length - 1);
     }
 }
 
-function removeDuplicates(array) {
+export function removeDuplicates(array) {
     let prev = "";
     const output = [];
     for (let i = 0; i < array.length; i++) {
         if (prev === array[i]) {
+            prev = array[i];
             continue
         } else {
+            prev = array[i];
             output.push(array[i]);
         }
     }
-    return output
+    return output;
+}
+
+function buildTreeRecursive (array, start, end) {
+    if (start > end) return null;
+
+    let mid = start + Math.floor((end- start) / 2);
+    let root = new Node(array[mid]);
+
+    root.left = buildTreeRecursive(array, start, mid - 1);
+    root.right = buildTreeRecursive(array, mid + 1, end);
+
+    return root;
 }

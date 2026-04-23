@@ -6,16 +6,13 @@ describe("removeDuplicates", () => {
     test("removeDuplicates exists", () => {
         expect(remove).toBeDefined();
     });
-
     test("removeDuplicates is a function", () => {
         expect(typeof remove).toBe("function");
     });
-
     test("removeDuplicates returns something", () => {
         input = [1, 2, 3];
         expect(remove(input)).toBeDefined();
     });
-
     test("removeDuplicates remove duplicate values", () => {
         let input1 = [1, 2, 3, 3, 3, 4, 5, 5, 6]
         expect(remove(input1)).toEqual([1, 2, 3, 4, 5, 6]);
