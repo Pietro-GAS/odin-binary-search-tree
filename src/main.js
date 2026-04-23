@@ -1,7 +1,16 @@
 import { Tree } from "./scripts/binary-tree.js"
 
+const prettyPrint = (node, prefix = '', isLeft = true) => {
+  if (node === null || node === undefined) {
+    return;
+  }
+
+  prettyPrint(node.right, `${prefix}${isLeft ? '│   ' : '    '}`, false);
+  console.log(`${prefix}${isLeft ? '└── ' : '┌── '}${node.data}`);
+  prettyPrint(node.left, `${prefix}${isLeft ? '    ' : '│   '}`, true);
+}
+
 const array = [1, 5, 3, 2, 2, 17, 6, 5, 2, 55, 33, 4]
 const tree = new Tree(array);
-console.log(`tree root data: ${tree.root.data}`);
-console.log(`tree root left: ${tree.root.left}`);
-console.log(`tree root right: ${tree.root.right}\n`);
+console.log(`tree representation:\n`);
+prettyPrint(tree.root);
