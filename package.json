@@ -1,0 +1,26 @@
+{
+  "name": "odin-binary-search-tree",
+  "version": "1.0.0",
+  "description": "The gol of this project is to create a balanced Binary Search Tree(BST).",
+  "homepage": "https://github.com/Pietro-GAS/odin-binary-search-tree#readme",
+  "bugs": {
+    "url": "https://github.com/Pietro-GAS/odin-binary-search-tree/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pietro-GAS/odin-binary-search-tree.git"
+  },
+  "license": "ISC",
+  "author": "pietrog",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.2.1",
+    "globals": "^17.5.0"
+  }
+}
