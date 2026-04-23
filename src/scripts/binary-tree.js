@@ -8,14 +8,18 @@ export class Node {
 
 export class Tree {
     constructor(array) {
-        this.root = this.buildTree(array);
+        this.root = this.#buildTree(array);
         this.nodes = [];
     }
 
-    buildTree(array) {
+    #buildTree(array) {
         let sortedArray = array.sort((a, b) => a - b);
         let cleanArray = removeDuplicates(sortedArray);
         return buildTreeRecursive(cleanArray, 0, cleanArray.length - 1);
+    }
+
+    includes(value) {
+        return search(this.root, value);        
     }
 }
 
@@ -44,4 +48,24 @@ function buildTreeRecursive (array, start, end) {
     root.right = buildTreeRecursive(array, mid + 1, end);
 
     return root;
+}
+
+function search (node, value) {
+    if (node.data === value) {
+        return true;
+    } else if (value < node.data) {
+        let current = node.left;
+        if (current) {
+            return search(current, value);
+        } else {
+            return false;
+        }
+    } else {
+        let current = node.right;
+        if (current) {
+            return search(current, value);
+        } else {
+            return false;
+        }
+    }
 }

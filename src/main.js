@@ -14,3 +14,5 @@ const array = [1, 5, 3, 2, 2, 17, 6, 5, 2, 55, 33, 4]
 const tree = new Tree(array);
 console.log(`tree representation:\n`);
 prettyPrint(tree.root);
+console.log(`tree includes 17: ${tree.includes(17)}`);
+console.log(`tree includes 87: ${tree.includes(87)}\n`);

@@ -38,3 +38,31 @@ describe("Node", () => {
         expect(node.right).toBe(null);
     });
 });
+
+describe("Tree", () => {
+    test("Tree exists", () => {
+        expect(Tree).toBeDefined();
+    });
+    test("Tree is a function", () => {
+        expect(typeof Tree).toBe("function");
+    });
+    test("Tree constructor works as expected", () => {
+        input = [1, 3, 4, 5, 12, 20, 32];
+        let tree = new Tree(input);
+        expect(tree.root.data).toBe(5);
+        expect(tree.root.left.data).toBe(3);
+        expect(tree.root.left.left.data).toBe(1);
+        expect(tree.root.left.right.data).toBe(4);
+        expect(tree.root.right.data).toBe(20);
+        expect(tree.root.right.left.data).toBe(12);
+        expect(tree.root.right.right.data).toBe(32);
+    });
+    test("The Tree.includes method works as expected", () => {
+        input = [1, 3, 4, 5, 12, 20, 32];
+        let tree = new Tree(input);
+        let value1 = 17;
+        let value2 = 20;
+        expect(tree.includes(value1)).toBe(false);
+        expect(tree.includes(value2)).toBe(true);
+    })
+});
