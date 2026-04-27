@@ -98,7 +98,21 @@ export class Tree {
         if (!callback || typeof callback !== "function") {
             throw new Error("You must provide a callback function as argument.");
         }
-        levelOrderForEachRec(this.root, 0, callback);
+        let output = [];
+        levelOrderRecursive(this.root, 0, output);
+
+        for (const level of output) {
+            for (const node of level) {
+                callback(node);
+            }
+        }
+    }
+
+    inOrderForEach(callback) {
+        if (!callback || typeof callback !== "function") {
+            throw new Error("You must provide a callback function as argument.");
+        }
+        inOrderForEachRec(this.root, callback);
     }
 }
 
@@ -185,14 +199,22 @@ function findSuccessor(node) {
     return current;
 }
 
-function levelOrderForEachRec(root, level, callback) {
-    if (root === null) return;
-
-    //execute callback on the current node
-    callback(root);
-
+function levelOrderRecursive(node, level, output) {
+    if (node === null) return;
+    //add a new level if needed
+    if (output.length <= level) output.push([]);
+        //add current node to the correct level
+    output[level].push(node);
     //recur on the left subtree
-    root.left = levelOrderForEachRec(root.left, level + 1, callback);
+    levelOrderForEachRec(node.left, level + 1, output);
     //recur on the right subtree
-    root.right = levelOrderForEachRec(root.right, level + 1, callback);
+    levelOrderForEachRec(node.right, level + 1, output);
+}
+
+function inOrderForEachRec(node, callback) {
+    if (node === null) return;
+    
+    inOrderForEachRec(node.left, callback);
+    callback(node);
+    inOrderForEachRec(node.right, callback);
 }

@@ -27,5 +27,9 @@ console.log(`tree representation:\n`);
 prettyPrint(tree.root);
 
 const logData = (input) => console.log(input.data);
+console.log("level order iterative:");
 tree.levelOrderForEach(logData);
+console.log("level order recursive:")
 tree.levelOrderForEachRecursive(logData);
+console.log("inorder recursive:")
+//tree.inOrderForEach(logData);
