@@ -10,7 +10,7 @@ const prettyPrint = (node, prefix = '', isLeft = true) => {
   prettyPrint(node.left, `${prefix}${isLeft ? '    ' : '│   '}`, true);
 }
 
-const array = [1, 5, 2, 2, 17, 6, 5, 2, 55, 33, 4]
+const array = [1, 5, 2, 2, 17, 6, 5, 2, 55, 33, 4];
 const tree = new Tree(array);
 console.log(`tree representation:\n`);
 prettyPrint(tree.root);
@@ -19,5 +19,9 @@ console.log(`tree includes 87: ${tree.includes(87)}\n`);
 
 tree.insert(18, tree.root);
 tree.insertRecursive(3, tree.root);
+console.log(`tree representation:\n`);
+prettyPrint(tree.root);
+
+tree.deleteItem(5);
 console.log(`tree representation:\n`);
 prettyPrint(tree.root);

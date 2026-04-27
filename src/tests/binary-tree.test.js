@@ -99,4 +99,24 @@ describe("Tree", () => {
         expect(tree.root.right.left.data).toBe(5);
         expect(tree.root.left.right.data).toBe(3);
     });
+    test("The tree.deleteItem method works as expected", () => {
+        input = [1, 4, 7];
+        let tree = new Tree(input);
+        let value = 3;
+        expect(tree.deleteItem(value)).toBeUndefined();
+        tree = new Tree(input);
+        value = 1;
+        tree.deleteItem(value);
+        expect(tree.root.left).toBeNull();
+        tree = new Tree(input);
+        value = 7;
+        tree.deleteItem(value);
+        expect(tree.root.right).toBeNull();
+        input = [1, 3, 4, 5, 12, 20, 32];
+        tree = new Tree(input);
+        tree.deleteItem(5);
+        expect(tree.root.data).toBe(12);
+        expect(tree.root.right.data).toBe(20);
+        expect(tree.root.left.data).toBe(3);
+    })
 });

@@ -56,6 +56,13 @@ export class Tree {
         }
         return root;
     }
+
+    deleteItem(value) {
+        if(!this.includes(value)) {
+            return;
+        }
+        removeNode(this.root, value);
+    }
 }
 
 export function removeDuplicates(array) {
@@ -103,4 +110,40 @@ function search (node, value) {
             return false;
         }
     }
+}
+
+function removeNode(root, value) {
+    if (root === null) {
+        return root;
+    }
+    if (value < root.data) {
+        root.left = removeNode(root.left, value);
+    } else if (value > root.data) {
+        root.right = removeNode(root.right, value);
+    } else {
+        //Node with 0 or 1 child
+        if (root.left === null) {
+            return root.right;
+        }
+        if (root.right === null) {
+            return root.left;
+        }
+        //Node with 2 children
+        // find the node with the smallest value in the right subtree
+        const successor = findSuccessor(root);
+        // substitute root with the successor node
+        root.data = successor.data;
+        // remove the successor node
+        root.right = removeNode(root.right, successor.data)
+    }
+    return root;
+}
+
+
+function findSuccessor(node) {
+    let current = node.right;
+    while (current && current.left) {
+        current = current.left;
+    }
+    return current;
 }
