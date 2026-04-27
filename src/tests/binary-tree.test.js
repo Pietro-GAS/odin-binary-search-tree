@@ -118,5 +118,25 @@ describe("Tree", () => {
         expect(tree.root.data).toBe(12);
         expect(tree.root.right.data).toBe(20);
         expect(tree.root.left.data).toBe(3);
-    })
+    });
+    test("The tree.levelOrderForEach method works as expected", () => {
+        input = [1, 4, 7];
+        let tree = new Tree(input);
+        expect(() => {tree.levelOrderForEach()}).toThrow();
+        expect(() => {tree.levelOrderForEach(5)}).toThrow();
+        let results = [];
+        tree.levelOrderForEach(value => results.push(value.data));
+        expect(results.length).toEqual(input.length);
+        expect(results).toEqual([4, 1, 7]);
+    });
+    test("The tree.levelOrderForEachRecursive method works as expected", () => {
+        input = [1, 4, 7];
+        let tree = new Tree(input);
+        expect(() => {tree.levelOrderForEachRecursive()}).toThrow();
+        expect(() => {tree.levelOrderForEachRecursive(5)}).toThrow();
+        let results = [];
+        tree.levelOrderForEachRecursive(value => results.push(value.data));
+        expect(results.length).toEqual(input.length);
+        expect(results).toEqual([4, 1, 7]);
+    });
 });

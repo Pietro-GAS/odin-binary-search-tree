@@ -25,3 +25,7 @@ prettyPrint(tree.root);
 tree.deleteItem(5);
 console.log(`tree representation:\n`);
 prettyPrint(tree.root);
+
+const logData = (input) => console.log(input.data);
+tree.levelOrderForEach(logData);
+tree.levelOrderForEachRecursive(logData);

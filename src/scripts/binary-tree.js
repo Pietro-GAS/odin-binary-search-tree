@@ -63,6 +63,43 @@ export class Tree {
         }
         removeNode(this.root, value);
     }
+
+    levelOrderForEach(callback) {
+        if(!callback || typeof callback !== "function") {
+            throw new Error("You must provide a callback function as argument.");
+        }        
+        if (!this.root) {
+            return;
+        }
+        //to keep track of nodes to traverse
+        let queue = [];
+        queue.push(this.root);
+
+        while(queue.length > 0) {
+            let queueLength = queue.length;
+            for (let i = 0; i < queueLength; i++) {
+                //remove the first node from the queue
+                let node = queue.shift();
+                //execute callback on the node
+                callback(node);
+                if (node.left !== null) {
+                    //enqueue the left child
+                    queue.push(node.left);
+                }
+                if(node.right !== null) {
+                    //enqueue the right child
+                    queue.push(node.right);
+                }
+            }
+        }
+    }
+
+    levelOrderForEachRecursive(callback) {
+        if (!callback || typeof callback !== "function") {
+            throw new Error("You must provide a callback function as argument.");
+        }
+        levelOrderForEachRec(this.root, 0, callback);
+    }
 }
 
 export function removeDuplicates(array) {
@@ -146,4 +183,16 @@ function findSuccessor(node) {
         current = current.left;
     }
     return current;
+}
+
+function levelOrderForEachRec(root, level, callback) {
+    if (root === null) return;
+
+    //execute callback on the current node
+    callback(root);
+
+    //recur on the left subtree
+    root.left = levelOrderForEachRec(root.left, level + 1, callback);
+    //recur on the right subtree
+    root.right = levelOrderForEachRec(root.right, level + 1, callback);
 }
