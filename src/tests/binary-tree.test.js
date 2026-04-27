@@ -120,23 +120,34 @@ describe("Tree", () => {
         expect(tree.root.left.data).toBe(3);
     });
     test("The tree.levelOrderForEach method works as expected", () => {
-        input = [1, 4, 7];
+        input = [1, 2, 3, 4, 6, 17, 18, 33, 55];
         let tree = new Tree(input);
         expect(() => {tree.levelOrderForEach()}).toThrow();
         expect(() => {tree.levelOrderForEach(5)}).toThrow();
         let results = [];
         tree.levelOrderForEach(value => results.push(value.data));
         expect(results.length).toEqual(input.length);
-        expect(results).toEqual([4, 1, 7]);
+        expect(results).toEqual([6, 2, 18, 1, 3, 17, 33, 4, 55]);
     });
     test("The tree.levelOrderForEachRecursive method works as expected", () => {
-        input = [1, 4, 7];
+        input = [1, 2, 3, 4, 6, 17, 18, 33, 55];
         let tree = new Tree(input);
         expect(() => {tree.levelOrderForEachRecursive()}).toThrow();
         expect(() => {tree.levelOrderForEachRecursive(5)}).toThrow();
         let results = [];
         tree.levelOrderForEachRecursive(value => results.push(value.data));
         expect(results.length).toEqual(input.length);
-        expect(results).toEqual([4, 1, 7]);
+        expect(results).toEqual([6, 2, 18, 1, 3, 17, 33, 4, 55]);
+    });
+    test("The tree.inOrderForEachRecursive method works as expected", () => {
+        input = [1, 2, 3, 4, 6, 17, 18, 33, 55];
+        let tree = new Tree(input);
+        expect(() => {tree.inOrderForEachRecursive()}).toThrow();
+        expect(() => {tree.inOrderForEachRecursive(5)}).toThrow();
+        let results = [];
+        tree.inOrderForEachRecursive(value => results.push(value.data));
+        let sorted = [...results].sort((a, b) => a - b);
+        expect(results.length).toEqual(input.length);
+        expect(results).toEqual(sorted);
     });
 });

@@ -108,11 +108,11 @@ export class Tree {
         }
     }
 
-    inOrderForEach(callback) {
+    inOrderForEachRecursive(callback) {
         if (!callback || typeof callback !== "function") {
             throw new Error("You must provide a callback function as argument.");
         }
-        inOrderForEachRec(this.root, callback);
+        inOrderRecursive(this.root, callback);
     }
 }
 
@@ -203,18 +203,20 @@ function levelOrderRecursive(node, level, output) {
     if (node === null) return;
     //add a new level if needed
     if (output.length <= level) output.push([]);
-        //add current node to the correct level
+    //add current node to the correct level
     output[level].push(node);
     //recur on the left subtree
-    levelOrderForEachRec(node.left, level + 1, output);
+    levelOrderRecursive(node.left, level + 1, output);
     //recur on the right subtree
-    levelOrderForEachRec(node.right, level + 1, output);
+    levelOrderRecursive(node.right, level + 1, output);
 }
 
-function inOrderForEachRec(node, callback) {
+function inOrderRecursive(node, callback) {
     if (node === null) return;
-    
-    inOrderForEachRec(node.left, callback);
+    //recur on the left subtree first
+    inOrderRecursive(node.left, callback);
+    //add current node to the correct level
     callback(node);
-    inOrderForEachRec(node.right, callback);
+    //recur on the right subtree last
+    inOrderRecursive(node.right, callback);
 }

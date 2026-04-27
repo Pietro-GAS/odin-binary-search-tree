@@ -26,10 +26,13 @@ tree.deleteItem(5);
 console.log(`tree representation:\n`);
 prettyPrint(tree.root);
 
+const tree1 = new Tree([1, 2, 3, 4, 6, 17, 18, 33, 55])
 const logData = (input) => console.log(input.data);
+console.log(`tree1 representation:\n`);
+prettyPrint(tree1.root);
 console.log("level order iterative:");
-tree.levelOrderForEach(logData);
+tree1.levelOrderForEach(logData);
 console.log("level order recursive:")
-tree.levelOrderForEachRecursive(logData);
+tree1.levelOrderForEachRecursive(logData);
 console.log("inorder recursive:")
-//tree.inOrderForEach(logData);
+tree1.inOrderForEachRecursive(logData);
