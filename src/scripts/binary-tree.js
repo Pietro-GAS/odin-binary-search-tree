@@ -21,6 +21,26 @@ export class Tree {
     includes(value) {
         return search(this.root, value);        
     }
+
+    insert(value) {
+        if (this.includes(value)) {
+            return;
+        }
+        let current = this.root;
+        while (current) {
+            if (value < current.data && current.left) {
+                current = current.left;
+            } else if (value > current.data && current.right) {
+                current = current.right;
+            } else break;
+        }
+        let newNode = new Node(value);
+        if (value < current.data) {
+            current.left = newNode;
+        } else {
+            current.right = newNode;
+        }
+    }
 }
 
 export function removeDuplicates(array) {

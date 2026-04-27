@@ -64,5 +64,22 @@ describe("Tree", () => {
         let value2 = 20;
         expect(tree.includes(value1)).toBe(false);
         expect(tree.includes(value2)).toBe(true);
-    })
+    });
+    test("The tree.insert method works as expected", () => {
+        input = [1, 3, 4, 5, 12, 20, 32];
+        let tree = new Tree(input);
+        let value1 = 5;
+        let value2 = 27;
+        expect(tree.insert(value1)).toBeUndefined();
+        tree.insert(value2);
+        expect(tree.includes(value2)).toBe(true);
+        input = [1, 4, 7];
+        tree = new Tree(input)
+        value1 = 5;
+        value2 = 3;
+        tree.insert(value1);
+        tree.insert(value2);
+        expect(tree.root.right.left.data).toBe(5);
+        expect(tree.root.left.right.data).toBe(3);
+    });
 });
