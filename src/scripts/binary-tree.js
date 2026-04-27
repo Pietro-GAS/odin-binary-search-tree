@@ -41,6 +41,21 @@ export class Tree {
             current.right = newNode;
         }
     }
+
+    insertRecursive(value, root) {
+        if (this.includes(value)) {
+            return;
+        }
+        if (root === null) {
+            return new Node(value);
+        }
+        if (value < root.data) {
+            root.left = this.insertRecursive(value, root.left);
+        } else if (value > root.data) {
+            root.right = this.insertRecursive(value, root.right);
+        }
+        return root;
+    }
 }
 
 export function removeDuplicates(array) {

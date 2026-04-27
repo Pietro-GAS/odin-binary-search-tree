@@ -17,7 +17,7 @@ prettyPrint(tree.root);
 console.log(`tree includes 17: ${tree.includes(17)}`);
 console.log(`tree includes 87: ${tree.includes(87)}\n`);
 
-tree.insert(18);
-tree.insert(3);
+tree.insert(18, tree.root);
+tree.insertRecursive(3, tree.root);
 console.log(`tree representation:\n`);
 prettyPrint(tree.root);

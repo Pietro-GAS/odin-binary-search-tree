@@ -82,4 +82,21 @@ describe("Tree", () => {
         expect(tree.root.right.left.data).toBe(5);
         expect(tree.root.left.right.data).toBe(3);
     });
+    test("The tree.insertRecursive method works as expected", () => {
+        input = [1, 3, 4, 5, 12, 20, 32];
+        let tree = new Tree(input);
+        let value1 = 5;
+        let value2 = 27;
+        expect(tree.insertRecursive(value1, tree.root)).toBeUndefined();
+        tree.insertRecursive(value2, tree.root);
+        expect(tree.includes(value2)).toBe(true);
+        input = [1, 4, 7];
+        tree = new Tree(input)
+        value1 = 5;
+        value2 = 3;
+        tree.insertRecursive(value1, tree.root);
+        tree.insertRecursive(value2, tree.root);
+        expect(tree.root.right.left.data).toBe(5);
+        expect(tree.root.left.right.data).toBe(3);
+    });
 });
