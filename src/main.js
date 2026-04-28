@@ -1,14 +1,14 @@
-import { Tree } from "./scripts/binary-tree.js"
+import { Tree } from "./scripts/binary-tree.js";
 
-const prettyPrint = (node, prefix = '', isLeft = true) => {
+const prettyPrint = (node, prefix = "", isLeft = true) => {
   if (node === null || node === undefined) {
     return;
   }
 
-  prettyPrint(node.right, `${prefix}${isLeft ? '│   ' : '    '}`, false);
-  console.log(`${prefix}${isLeft ? '└── ' : '┌── '}${node.data}`);
-  prettyPrint(node.left, `${prefix}${isLeft ? '    ' : '│   '}`, true);
-}
+  prettyPrint(node.right, `${prefix}${isLeft ? "│   " : "    "}`, false);
+  console.log(`${prefix}${isLeft ? "└── " : "┌── "}${node.data}`);
+  prettyPrint(node.left, `${prefix}${isLeft ? "    " : "│   "}`, true);
+};
 
 const array = [1, 5, 2, 2, 17, 6, 5, 2, 55, 33, 4];
 const tree = new Tree(array);
@@ -26,15 +26,15 @@ tree.deleteItem(5);
 console.log(`tree representation:\n`);
 prettyPrint(tree.root);
 
-const tree1 = new Tree([1, 2, 3, 4, 6, 17, 18, 33, 55])
+const tree1 = new Tree([1, 2, 3, 4, 6, 17, 18, 33, 55]);
 const logData = (input) => console.log(input.data);
 console.log(`tree1 representation:\n`);
 prettyPrint(tree1.root);
 console.log("level order iterative:");
 tree1.levelOrderForEach(logData);
-console.log("level order recursive:")
+console.log("level order recursive:");
 tree1.levelOrderForEachRecursive(logData);
-console.log("inorder recursive:")
+console.log("inorder recursive:");
 tree1.inOrderForEachRecursive(logData);
 console.log("preorder recursive:");
 tree1.preOrderForEachRecursive(logData);
