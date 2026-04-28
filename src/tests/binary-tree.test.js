@@ -150,4 +150,14 @@ describe("Tree", () => {
         expect(results.length).toEqual(input.length);
         expect(results).toEqual(sorted);
     });
+    test("The tree.preOrderForEachRecursive method works as expected", () => {
+        input = [1, 2, 3, 4, 6, 17, 18, 33, 55];
+        let tree = new Tree(input);
+        expect(() => {tree.preOrderForEachRecursive()}).toThrow();
+        expect(() => {tree.preOrderForEachRecursive(5)}).toThrow();
+        let results = [];
+        tree.preOrderForEachRecursive(value => results.push(value.data));
+        expect(results.length).toEqual(input.length);
+        expect(results).toEqual([6, 2, 1, 3, 4, 18, 17, 33, 55]);
+    });
 });

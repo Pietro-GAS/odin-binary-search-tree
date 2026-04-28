@@ -114,6 +114,13 @@ export class Tree {
         }
         inOrderRecursive(this.root, callback);
     }
+
+    preOrderForEachRecursive(callback) {
+        if (!callback || typeof callback !== "function") {
+            throw new Error("You must provide a callback function as argument.");
+        }
+        preOrderRecursive(this.root, callback);
+    }
 }
 
 export function removeDuplicates(array) {
@@ -215,8 +222,18 @@ function inOrderRecursive(node, callback) {
     if (node === null) return;
     //recur on the left subtree first
     inOrderRecursive(node.left, callback);
-    //add current node to the correct level
+    //execute callback on the current node
     callback(node);
     //recur on the right subtree last
     inOrderRecursive(node.right, callback);
+}
+
+function preOrderRecursive(node, callback) {
+    if (node === null) return;
+    //execute callback on the current node
+    callback(node);
+    //recur on the left subtree
+    preOrderRecursive(node.left, callback);
+    //recur on the right subtree
+    preOrderRecursive(node.right, callback);
 }

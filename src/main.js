@@ -36,3 +36,5 @@ console.log("level order recursive:")
 tree1.levelOrderForEachRecursive(logData);
 console.log("inorder recursive:")
 tree1.inOrderForEachRecursive(logData);
+console.log("preorder recursive:");
+tree1.preOrderForEachRecursive(logData);
