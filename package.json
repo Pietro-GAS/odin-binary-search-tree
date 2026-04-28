@@ -16,13 +16,16 @@
   "main": "index.js",
   "scripts": {
     "test": "jest",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "format-check": "prettier . --check",
+    "format": "prettier . --write"
   },
   "devDependencies": {
     "@babel/preset-env": "^7.29.2",
     "@eslint/js": "^10.0.1",
     "eslint": "^10.2.1",
     "globals": "^17.5.0",
-    "jest": "^30.3.0"
+    "jest": "^30.3.0",
+    "prettier": "^3.8.3"
   }
 }
