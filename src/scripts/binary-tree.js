@@ -147,8 +147,15 @@ export class Tree {
         const check = (node) => results.push(this.#checkBalance(node));
         this.levelOrderForEachRecursive(check);
         const isTrue = (value) => value === true;
-        //console.log(results.every(isTrue));
+
         return results.every(isTrue);
+    }
+
+    rebalance() {
+        if (this.isBalanced()) return;
+        const array = [];
+        this.inOrderForEachRecursive((value) => array.push(value));
+        this.root = this.#buildTree(array);
     }
 
     #getNode(root, value) {
@@ -162,6 +169,7 @@ export class Tree {
         if (node === null) return -1;
         const left = this.#getHeight(node.left);
         const right = this.#getHeight(node.right);
+        
         return Math.max(left, right) + 1;
     }
 
@@ -178,8 +186,14 @@ export class Tree {
 
     #checkBalance(node) {
         if (node === null) return;
-        const left = this.height(node.left) ?? 0;
-        const right = this.height(node.right) ?? 0;
+        let left, right;
+        if (node.left) {
+            left = this.height(node.left.data);
+        } else left = 0;
+        if (node.right) {
+            right = this.height(node.right.data);
+        } else right = 0;
+
         return Math.abs(left - right) <= 1;
     }
 }

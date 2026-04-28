@@ -40,3 +40,4 @@ console.log("preorder recursive:");
 tree1.preOrderForEachRecursive(logData);
 console.log("postorder recursive:");
 tree1.postOrderForEachRecursive(logData);
+tree1.rebalance();
