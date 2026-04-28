@@ -38,3 +38,5 @@ console.log("inorder recursive:")
 tree1.inOrderForEachRecursive(logData);
 console.log("preorder recursive:");
 tree1.preOrderForEachRecursive(logData);
+console.log("postorder recursive:");
+tree1.postOrderForEachRecursive(logData);
