@@ -195,3 +195,55 @@ describe("Tree", () => {
         expect(tree.depth(6)).toBe(0);
     });
 });
+describe("Driver script", () => {
+    const array = [30, 20, 50, 70, 60, 10, 40, 90, 80, 0];
+    const tree = new Tree(array);
+    test("Confirm that the tree is balanced", () => {
+        expect(tree.isBalanced()).toBeTruthy();
+    });
+    test("Print out all elements in level, pre, post, and in order", () => {
+        const levelOrder = [];
+        tree.levelOrderForEachRecursive((node) => levelOrder.push(node.data));
+        const preOrder = [];
+        tree.preOrderForEachRecursive((node) => preOrder.push(node.data));
+        const postOrder =[];
+        tree.postOrderForEachRecursive((node) => postOrder.push(node.data));
+        const inOrder = [];
+        tree.inOrderForEachRecursive((node) => inOrder.push(node.data));
+
+        expect(levelOrder).toEqual([40, 10, 70, 0, 20, 50, 80, 30, 60, 90]);
+        expect(preOrder).toEqual([40, 10, 0, 20, 30, 70, 50, 60, 80, 90]);
+        expect(postOrder).toEqual([0, 30, 20, 10, 60, 50, 90, 80, 70, 40]);
+        expect(inOrder).toEqual([0, 10, 20, 30, 40, 50, 60, 70, 80, 90]);
+    });
+    test("Unbalance the tree", () => {
+        tree.insert(100);
+        tree.insert(110);
+        tree.insert(120);
+        tree.insert(130);
+        tree.insert(140);
+        tree.insert(150);
+        expect(tree.isBalanced()).toBeFalsy();
+    });
+    test("Rebalance the tree and confirm it is balanced", () => {
+        console.log(tree.root);
+        expect(tree.isBalanced()).toBeFalsy();
+        tree.rebalance();
+        expect(tree.isBalanced()).toBeTruthy();
+    });
+    test("Print out all elements in level, pre, post, and in order", () => {
+        const levelOrder = [];
+        tree.levelOrderForEachRecursive((node) => levelOrder.push(node.data));
+        const preOrder = [];
+        tree.preOrderForEachRecursive((node) => preOrder.push(node.data));
+        const postOrder =[];
+        tree.postOrderForEachRecursive((node) => postOrder.push(node.data));
+        const inOrder = [];
+        tree.inOrderForEachRecursive((node) => inOrder.push(node.data));
+
+        expect(levelOrder).toEqual([70, 30, 110, 10, 50, 90, 130, 0, 20, 40, 60, 80, 100, 120, 140, 150]);
+        expect(preOrder).toEqual([70, 30, 10, 0, 20, 50, 40, 60, 110, 90, 80, 100, 130, 120, 140, 150]);
+        expect(postOrder).toEqual([0, 20, 10, 40, 60, 50, 30, 80, 100, 90, 120, 150, 140, 130, 110, 70]);
+        expect(inOrder).toEqual([0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150]);
+    });
+});

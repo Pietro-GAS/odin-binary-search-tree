@@ -154,7 +154,7 @@ export class Tree {
     rebalance() {
         if (this.isBalanced()) return;
         const array = [];
-        this.inOrderForEachRecursive((value) => array.push(value));
+        this.inOrderForEachRecursive((node) => array.push(node.data));
         this.root = this.#buildTree(array);
     }
 
@@ -167,9 +167,10 @@ export class Tree {
 
     #getHeight(node) {
         if (node === null) return -1;
+        //console.log(node.data);
         const left = this.#getHeight(node.left);
         const right = this.#getHeight(node.right);
-        
+
         return Math.max(left, right) + 1;
     }
 
