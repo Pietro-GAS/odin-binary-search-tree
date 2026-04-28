@@ -136,6 +136,13 @@ export class Tree {
         return this.#getHeight(node);
     }
 
+    depth(value) {
+        if (!this.includes(value)) return;
+        const node = this.#getNode(this.root, value);
+
+        return this.#getDepth(this.root, value);
+    }
+
     #getNode(root, value) {
         if (root === null) return;
         if (value === root.data) return root;
@@ -148,6 +155,17 @@ export class Tree {
         const left = this.#getHeight(node.left);
         const right = this.#getHeight(node.right);
         return Math.max(left, right) + 1;
+    }
+
+    #getDepth(root, value) {
+        if (root === null) return;
+        if (value < root.data) {
+            const result = this.#getDepth(root.left, value);
+            return result + 1;
+        } else if (value > root.data) {
+            const result = this.#getDepth(root.right, value);
+            return result + 1;
+        } else return 0;
     }
 }
 

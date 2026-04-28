@@ -182,4 +182,16 @@ describe("Tree", () => {
         expect(tree.height(2)).toBe(2);
         expect(tree.height(6)).toBe(3);
     });
+    test("the tree.depth method works as expected", () => {
+        input = [1, 2, 3, 4, 6, 17, 18, 33, 55];
+        let tree = new Tree(input);
+        let value = 88;
+        expect(tree.depth(value)).toBeUndefined();
+        expect(tree.depth(1)).toBe(2);
+        expect(tree.depth(4)).toBe(3);
+        expect(tree.depth(55)).toBe(3);
+        expect(tree.depth(33)).toBe(2);
+        expect(tree.depth(2)).toBe(1);
+        expect(tree.depth(6)).toBe(0);
+    });
 });
