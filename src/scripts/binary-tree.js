@@ -128,6 +128,27 @@ export class Tree {
         }
         postOrderRecursive(this.root, callback);
     }
+
+    height(value) {
+        if (!this.includes(value)) return;
+        const node = this.#getNode(this.root, value);
+
+        return this.#getHeight(node);
+    }
+
+    #getNode(root, value) {
+        if (root === null) return;
+        if (value === root.data) return root;
+        else if (value < root.data) return this.#getNode(root.left, value);
+        else if (value > root.data) return this.#getNode(root.right, value);
+    }
+
+    #getHeight(node) {
+        if (node === null) return -1;
+        const left = this.#getHeight(node.left);
+        const right = this.#getHeight(node.right);
+        return Math.max(left, right) + 1;
+    }
 }
 
 export function removeDuplicates(array) {
@@ -145,7 +166,7 @@ export function removeDuplicates(array) {
     return output;
 }
 
-function buildTreeRecursive (array, start, end) {
+function buildTreeRecursive(array, start, end) {
     if (start > end) return null;
 
     let mid = start + Math.floor((end- start) / 2);

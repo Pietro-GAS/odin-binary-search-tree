@@ -40,3 +40,5 @@ console.log("preorder recursive:");
 tree1.preOrderForEachRecursive(logData);
 console.log("postorder recursive:");
 tree1.postOrderForEachRecursive(logData);
+console.log("height:");
+console.log(tree1.height(6));

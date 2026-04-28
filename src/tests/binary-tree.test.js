@@ -170,4 +170,16 @@ describe("Tree", () => {
         expect(results.length).toEqual(input.length);
         expect(results).toEqual([1, 4, 3, 2, 17, 55, 33, 18, 6]);
     });
+    test("the tree.height method works as expected", () => {
+        input = [1, 2, 3, 4, 6, 17, 18, 33, 55];
+        let tree = new Tree(input);
+        let value = 88;
+        expect(tree.height(value)).toBeUndefined();
+        expect(tree.height(1)).toBe(0);
+        expect(tree.height(4)).toBe(0);
+        expect(tree.height(55)).toBe(0);
+        expect(tree.height(33)).toBe(1);
+        expect(tree.height(2)).toBe(2);
+        expect(tree.height(6)).toBe(3);
+    });
 });
