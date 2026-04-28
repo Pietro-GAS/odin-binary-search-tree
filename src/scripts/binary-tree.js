@@ -138,9 +138,17 @@ export class Tree {
 
     depth(value) {
         if (!this.includes(value)) return;
-        const node = this.#getNode(this.root, value);
 
         return this.#getDepth(this.root, value);
+    }
+
+    isBalanced() {
+        const results = []
+        const check = (node) => results.push(this.#checkBalance(node));
+        this.levelOrderForEachRecursive(check);
+        const isTrue = (value) => value === true;
+        //console.log(results.every(isTrue));
+        return results.every(isTrue);
     }
 
     #getNode(root, value) {
@@ -166,6 +174,13 @@ export class Tree {
             const result = this.#getDepth(root.right, value);
             return result + 1;
         } else return 0;
+    }
+
+    #checkBalance(node) {
+        if (node === null) return;
+        const left = this.height(node.left) ?? 0;
+        const right = this.height(node.right) ?? 0;
+        return Math.abs(left - right) <= 1;
     }
 }
 
